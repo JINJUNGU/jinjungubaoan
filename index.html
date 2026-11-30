@@ -297,7 +297,7 @@ body.modal-open { overflow: hidden; }
 .daily-ring::after { content: ""; position: absolute; inset: 8px; background: #fff; border-radius: 50%; }
 .daily-ring b { position: relative; z-index: 1; font-size: calc(var(--base) + 1px); }
 .daily-copy { min-width: 0; flex: 1; }
-.daily-copy h3 { font-size: calc(var(--base) + 1px); font-weight: 850; }
+.daily-copy h3 { font-size: calc(var(--base) + 1px); font-weight: 850; white-space: nowrap; }
 .daily-copy p { font-size: var(--small); color: var(--muted); margin-top: 2px; }
 .daily-card .btn { flex: none; }
 
@@ -1539,7 +1539,7 @@ window.STUDY_TIPS = {
       <div class="card daily-card">
         <div class="daily-ring" style="--p:${dailyPct}"><b>${today}</b></div>
         <div class="daily-copy">
-          <h3>今日目标 ${today} / ${goal} 题</h3>
+          <h3>今日 ${today}/${goal} 题</h3>
           <p>${today >= goal ? '今天目标完成了，真不错！' : `再练 ${goal - today} 题就完成今天的目标`}</p>
         </div>
         <button class="btn sm primary" data-action="start-daily">${icon('play')} 每日一练</button>
@@ -2908,7 +2908,7 @@ window.STUDY_TIPS = {
   }
   render();
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel="manifest"]')) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => { /* 离线缓存可选 */ });
     });
