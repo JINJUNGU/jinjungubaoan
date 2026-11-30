@@ -2708,13 +2708,11 @@ window.STUDY_TIPS = {
       default: html = renderHome();
     }
 
+    const keepY = o.keepScroll
+      ? (typeof o.scrollY === 'number' ? o.scrollY : window.scrollY)
+      : 0;
     view.innerHTML = html;
-    if (o.keepScroll) {
-      const y = o.scrollY || 0;
-      requestAnimationFrame(() => window.scrollTo(0, y));
-    } else {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo(0, keepY);
 
     if (path === '/session' && session && session.mode === 'exam' && !session.submitted) startExamTicker();
     else clearTicker();
